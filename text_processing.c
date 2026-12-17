@@ -1,4 +1,5 @@
 #include "text_processing.h"
+#include <ctype.h>
 #include <stddef.h>
 
 int is_palindrome(const char* word, const size_t len) {
@@ -23,4 +24,16 @@ int is_palindrome(const char* word, const size_t len) {
     }
 
     return 1;
+}
+
+int text_to_lower(char* text) {
+    if (!text) {
+        return 1;
+    }
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        text[i] = (char)tolower((unsigned char)text[i]);
+    }
+
+    return 0;
 }
